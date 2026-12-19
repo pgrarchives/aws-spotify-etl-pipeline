@@ -1,3 +1,29 @@
+# Spotify Serverless ETL Pipeline on AWS
+
+An end-to-end data engineering demonstration that extracts Spotify playlist metadata, separates raw and curated data in Amazon S3, and enables SQL analysis through Glue and Athena.
+
+## Architecture
+
+Spotify API → scheduled Lambda → raw S3 → transformation Lambda → curated S3 → Glue Data Catalog → Athena.
+
+![Architecture](Flow.jpg)
+
+## Repository guide
+
+- `Spotify.ipynb`: exploratory extraction and normalization.
+- ZIP archives: existing Lambda deployment packages and Spotipy dependency layer.
+
+## Reproduce the project
+
+1. Install Python, Jupyter, spotipy, pandas and boto3 in a virtual environment.
+2. Set SPOTIPY_CLIENT_ID and SPOTIPY_CLIENT_SECRET securely. Use an IAM role for AWS; do not commit credentials.
+3. Configure your own S3 buckets and deploy the extraction and transformation functions.
+4. Configure scheduling, Glue crawler and Athena queries.
+
+**Security:** Rotate any credentials previously exposed, inspect archived deployment packages, and review the notebook before running. Cloud deployment and tests have not been independently verified.
+
+## Original implementation walkthrough
+
 # Spotify Data Analysis Pipeline
 
 This repository contains the code and configurations for a robust data pipeline that extracts, transforms, and loads Spotify data using AWS services. This serverless architecture is designed for scalability and efficient data processing.
