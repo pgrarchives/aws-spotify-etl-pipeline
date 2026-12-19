@@ -80,3 +80,11 @@ This repository contains the code and configurations for a robust data pipeline 
 
 - Detailed usage instructions and examples of how to query the data with Athena will be provided in the `docs` directory.
 
+
+## Refactored Lambda source and tests
+
+[src/spotify_pipeline.py](src/spotify_pipeline.py) contains separate extraction and transformation handlers derived from the original deployment packages. It corrects artist identifiers and the artist CSV buffer, handles pagination, and uses environment variables instead of fixed cloud resources. The original notebook and ZIP archives remain unchanged by this refactor.
+
+Set the example variables in [.env.example](.env.example) securely (the application reads environment variables; it does not automatically load .env files). Install spotipy, boto3 and any notebook dependencies as needed. Package src/spotify_pipeline.py as spotify_pipeline.py with its dependencies and configure the two Lambda handlers as spotify_pipeline.extraction_handler and spotify_pipeline.transformation_handler. The latter writes curated CSVs, copies the raw object to the processed prefix, then removes the staging copy. Use a dedicated test bucket and least-privilege permissions before deployment.
+
+Offline tests: `python -m unittest discover -s tests`. Cloud deployment has not been performed or verified. Rotate any previously exposed credential values before using this code.
